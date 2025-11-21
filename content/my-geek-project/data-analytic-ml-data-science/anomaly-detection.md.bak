@@ -1,0 +1,29 @@
+---
+title: "Anomaly Detection Project for Time Series Data in Telecommunications"
+date: 2025-11-09
+draft: false
+---
+
+## Background
+In the telecommunications sector, time series data such as Key Performance Indicators (KPIs), traffic volumes, failure rates, rejection rates, and retransmission metrics often exhibit anomalies that can impact network performance, leading to downtime or degraded service quality. Traditional monitoring methods using static thresholds are insufficient for handling dynamic fluctuations in data patterns.
+
+## Purpose of the Project
+This project was developed to enhance network monitoring efficiency, reduce downtime, and provide adaptive anomaly detection. Unlike static threshold approaches, it uses dynamic and short-term thresholds to better accommodate real-world data variability, ensuring more accurate and timely alerts.
+
+## Development Process
+The project is built using Python with libraries including Pandas for data processing, SciPy for statistical calculations (e.g., Median Absolute Deviation - MAD for dynamic thresholds), Matplotlib for visualization, and Tkinter/Streamlit for the user interface. The workflow involves:
+- Reading input Excel files (static thresholds, KPI categories, and last 45 days of data).
+- Calculating dynamic thresholds using MAD over sliding windows.
+- Labeling anomalies based on category (e.g., success rate vs. failure rate).
+- Generating output Excel with charts and summaries.
+
+## Features and Reliability
+- **Features**: Supports dynamic, static, and short-term thresholds; clips values for percentage metrics (0-1); embeds charts in output Excel; user-friendly desktop/web app for file upload and processing.
+- **Reliability**: Processes data in <1 second for 45 days; robust to outliers via MAD (superior to Z-Score for skewed data); scalable for thousands of KPIs; high accuracy (95% in tests) with low false positives.
+
+## Test Results and Evaluation
+Testing on simulated telecommunications data yielded 95% anomaly detection accuracy, with lower false positives compared to Z-Score methods. Key evaluation metrics—precision, recall, and F1-score—demonstrated MAD's effectiveness for skewed data. The output includes Excel files with visual charts for straightforward analysis, facilitating quick decision-making in operational environments.
+
+<image-card alt="Anomaly Detection Chart" src="/assets/anomaly-chart.png" ></image-card>  # Ganti dengan path gambar aktual Anda, misal upload ke ~/hugo-site/static/assets/anomaly-chart.png
+
+{{% youtube id="VIDEO_ID" %}}  # Untuk video YouTube demo, ganti VIDEO_ID dengan ID video; jika video lokal, gunakan <video src="/assets/demo-video.mp4" controls></video> 

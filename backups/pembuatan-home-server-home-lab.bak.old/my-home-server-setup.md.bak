@@ -1,0 +1,33 @@
+---
+title: "JackQLabs Components Overview"
+date: 2025-11-09
+draft: false
+---
+
+### Main Components of JackQLabs
+
+#### Home Server
+
+- Lenovo M70q with 16GB RAM and 2.5TB SSD, running OS Debian 13 Trixie.
+
+#### Home Labs
+
+- Lenovo M710q with 16GB RAM and 500GB SSD, running OS Ubuntu 24.04 LTS.
+- Mac Mini M4 with 24GB RAM and 500GB SSD, running OS macOS 26 Tahoe.
+- Gmktec K11 with 32GB RAM and 2TB SSD, running OS Windows 11.
+
+#### Web Server Design
+
+- AdGuardHome as DNS resolver for ad-blocking and malware protection.
+- Nginx Proxy Manager as reverse proxy and backend traffic manager, handling SSL and routing.
+- Multiple Apps such as OwnCloud for file storage, Prometheus and Grafana for monitoring, Web App - Hugo (a static site generator used for building this portfolio website), and many more for enhanced functionality.
+
+### Home Lab Diagram
+
+<div style="text-align: center; margin-top: 20px;">
+  <img src="/images/jackqlabs-frontend.png" alt="Frontend Diagram" style="width: 100%; max-width: 800px; height: auto; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+  <p><em>Frontend Setup</em></p>
+  
+  <img src="/images/jackqlabs-backend.png" alt="Backend Diagram" style="width: 100%; max-width: 800px; height: auto; border: 1px solid #ddd; border-radius: 8px;">
+  <p><em>Backend Setup</em></p>
+</div>

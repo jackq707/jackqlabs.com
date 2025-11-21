@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Project IT on JackQLabs - Portofolio &amp; Blog</title>
+    <link>https://jackqlabs.com/my-geek-labs/project-it/</link>
+    <description>Recent content in Project IT on JackQLabs - Portofolio &amp; Blog</description>
+    <generator>Hugo -- 0.152.2</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 09 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jackqlabs.com/my-geek-labs/project-it/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Home Internet Security Setup</title>
+      <link>https://jackqlabs.com/my-geek-labs/project-it/home-internet-security-setup/</link>
+      <pubDate>Sun, 09 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://jackqlabs.com/my-geek-labs/project-it/home-internet-security-setup/</guid>
+      <description>&lt;h2 id=&#34;background&#34;&gt;Background&lt;/h2&gt;
+&lt;p&gt;In modern home networks, security is paramount to protect against threats like malware, phishing, and unauthorized access. This project focuses on implementing robust security measures using open-source tools.&lt;/p&gt;
+&lt;h2 id=&#34;purpose-of-the-project&#34;&gt;Purpose of the Project&lt;/h2&gt;
+&lt;p&gt;To create a secure home internet environment that blocks ads, tracks threats, and manages traffic, ensuring privacy and performance for all devices.&lt;/p&gt;
+&lt;h2 id=&#34;development-process&#34;&gt;Development Process&lt;/h2&gt;
+&lt;p&gt;The setup involves deploying Docker containers on Debian Trixie, configuring AdGuardHome for DNS filtering, and NPM for reverse proxy. Integration with Cloudflare tunnel for public access and Netbird for VPN.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

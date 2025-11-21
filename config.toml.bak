@@ -1,0 +1,49 @@
+baseURL = "https://jackqlabs.com/"
+languageCode = "en-us"
+title = "JackQLabs - Portofolio & Blog"
+theme = "PaperMod"
+relativeURLs = false  # Tambahan: Paksa absolute URL untuk hindari localhost redirect
+
+[menu]
+[[menu.main]]
+name = "Home"
+url = "/"
+weight = 1
+[[menu.main]]
+name = "My Geek Project"
+url = "/my-geek-project/"
+weight = 2
+[[menu.main]]
+name = "My Geek Labs"
+url = "/my-geek-labs/"
+weight = 3
+[[menu.main]]
+name = "My Cafein Labs"
+url = "/my-cafein-labs/"
+weight = 4
+[[menu.main]]
+name = "About"
+url = "/about/"
+weight = 5
+
+[params]
+twitter = "jackq707"
+linkedin = "jackq707"
+instagram = "jackq707"
+youtube = "@jackq707"
+github = "jackq707"
+show_reading_time = true
+googleAnalytics = "G-LP34YX75Y0"
+showRecent = false
+custom_css = ["css/custom.css"]
+layoutStyle = "wide"
+homeInfoParams = {title = "JackQLabs", content = """Welcome! This site is for sharing tech ideas, fun projects, and a bit of coffee talk. Explore, ask, or just enjoy—glad you’re here!"""}
+profileMode = {enabled = false, title = "JackQLabs", subtitle = """Hi, welcome to my lab! This site is where I share tech insights, projects, and my love for coffee. Explore, ask questions, or just enjoy the content. I’m glad you’re here and excited to share this journey with you!""", imageUrl = "/images/profile.jpg", imageTitle = "Profile Picture", imageWidth = 120, imageHeight = 120, buttons = [{ name = "My Geek Project", url = "/my-geek-project/" }, { name = "My Geek Labs", url = "/my-geek-labs/" }, { name = "My Cafein Labs", url = "/my-cafein-labs/" }]}
+
+[services.disqus]
+shortname = "jackqlabs"
+
+[markup]
+[markup.goldmark]
+[markup.goldmark.renderer]
+unsafe = true

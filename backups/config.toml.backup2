@@ -1,0 +1,65 @@
+baseURL = "https://jackqlabs.com/"
+languageCode = "en-us"
+title = "JackQLabs - Portofolio & Blog"
+theme = "PaperMod"
+
+[menu]
+[[menu.main]]
+name = "Home"
+url = "/"
+weight = 1
+[[menu.main]]
+name = "My Geek Project"
+url = "/my-geek-project/"
+weight = 2
+[[menu.main]]
+name = "My Geek Labs"
+url = "/my-geek-labs/"
+weight = 3
+[[menu.main]]
+name = "My Cafein Labs"
+url = "/my-cafein-labs/"
+weight = 4
+[[menu.main]]
+name = "About"
+url = "/about/"
+weight = 5
+
+[params]
+twitter = "jackq707"
+linkedin = "jackq707"
+instagram = "jackq707"
+youtube = "@jackq707"
+github = "jackq707" # Opsional jika ada
+show_reading_time = true
+googleAnalytics="G-LP34YX75Y0"
+showRecent = false
+custom_css = ["custom.css"]
+layoutStyle = "wide"
+homeInfoParams = {
+title = "JackQLabs - Portfolio & Blog",
+content = """Selamat datang di JackQLabs, wadah untuk semua proyek saya. Saya fokus pada pengembangan home server Debian Trixie di Lenovo M70q, dengan Docker container seperti NPM, AdGuardHome,
+Cloudflare Tunnel, dan Netbird."""
+}
+profileMode = {
+enabled = true,
+title = "JackQLabs",
+subtitle = "Portfolio & Blog tentang Geek Project, Labs, dan Cafein Labs",
+imageUrl = "/images/profile.jpg",  # Ganti dengan path gambar profile Anda di static/images/ jika ada
+imageTitle = "Profile Picture",
+imageWidth = 120,
+imageHeight = 120,
+buttons = [
+{ name = "My Geek Project", url = "/my-geek-project/" },
+{ name = "My Geek Labs", url = "/my-geek-labs/" },
+{ name = "My Cafein Labs", url = "/my-cafein-labs/" }
+]
+}
+
+[services.disqus]
+shortname = "jackqlabs"
+
+[markup]
+[markup.goldmark]
+[markup.goldmark.renderer]
+unsafe = true

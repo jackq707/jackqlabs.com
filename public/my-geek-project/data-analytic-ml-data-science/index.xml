@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Data Analytics, Machine Learning, and Data Science on JackQLabs - Portofolio &amp; Blog</title>
+    <link>https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/</link>
+    <description>Recent content in Data Analytics, Machine Learning, and Data Science on JackQLabs - Portofolio &amp; Blog</description>
+    <generator>Hugo -- 0.152.2</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 16 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Anomaly Detection for Time Series Data in IT &amp; Telecommunications</title>
+      <link>https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/</link>
+      <pubDate>Sun, 16 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/</guid>
+      <description>&lt;h3 id=&#34;background&#34;&gt;Background&lt;/h3&gt;
+&lt;p&gt;In the telecommunications industry, time series data such as traffic volume,successful, unsuccessful request, failure or rejection rates, retransmissions, packet drops, discards, losses, congestion levels,result codes etc—often expressed as Key Performance Indicators (KPIs) or Quality Indicators (QIs)—play a critical role in evaluating the performance of network services. These metrics can exhibit anomalies that signal network performance degradation, potential downtime, or service quality issues.&lt;/p&gt;
+&lt;p&gt;One of the major challenges in this sector lies in the constant growth of performance indicators as technology rapidly evolves. For example, an analyst working within an Intelligent Network and Service Delivery Platform might routinely monitor around 650 high-level KPIs, expanding to several thousand at the lowest service level. Managing such a massive volume of real-time, high-frequency data using traditional monitoring methods becomes an almost impossible task.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

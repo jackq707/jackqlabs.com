@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="home-info">
+  <div class="home-info-content">
+    <h1>{{ .Site.Params.homeInfoParams.title }}</h1>
+    <p>{{ .Site.Params.homeInfoParams.content | markdownify }}</p>
+  </div>
+  <div class="buttons">
+    {{ range .Site.Params.profileMode.buttons }}
+      <a class="button" href="{{ .url }}" rel="noopener" title="{{ .name }}">
+        <span class="button-inner">{{ .name }}</span>
+      </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

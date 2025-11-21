@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div style="text-align: center; margin-top: 50px;">
+  <h1>JackQLabs</h1>
+  <p>Portfolio & Blog tentang Geek Project, Labs, dan Cafein Labs</p>
+  
+  <!-- Cluster tiga gambar dengan posisi digeser lagi 5% ke kiri -->
+  <div style="position: relative; width: 500px; height: 500px; margin: 0 auto; margin-bottom: 20px; margin-top: 50px;">
+    <!-- Geek Project sebagai anchor pusat -->
+    <img src="/images/geek_project_icon.jpg" alt="Geek Project" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; position: absolute; top: 142px; left: 100px; z-index: 3;">
+    <!-- Geek Labs di arah jam 4 (bawah-kanan) tanpa overlap -->
+    <img src="/images/geek_labs_icon.jpg" alt="Geek Labs" style="width: 112px; height: 112px; border-radius: 50%; object-fit: cover; position: absolute; top: 256px; left: 220px; z-index: 2;">
+    <!-- Gambar orang (profile) di arah jam 2 (atas-kanan) dari geek project, jarak ~5cm -->
+    <img src="/images/profile.jpg" alt="Profile" style="width: 196px; height: 196px; border-radius: 50%; object-fit: cover; position: absolute; top: 28px; left: 220px; z-index: 1;">
+  </div>
+  
+  <!-- Tombol navigasi, digeser lagi 25% ke atas -->
+  <div style="margin-top: 54px;">
+    <a href="/my-geek-project" style="margin: 10px; padding: 10px; background: #ddd; border-radius: 5px; text-decoration: none;">My Geek Project</a>
+    <a href="/my-geek-labs" style="margin: 10px; padding: 10px; background: #ddd; border-radius: 5px; text-decoration: none;">My Geek Labs</a>
+    <a href="/my-cafein-labs" style="margin: 10px; padding: 10px; background: #ddd; border-radius: 5px; text-decoration: none;">My Cafein Labs</a>
+  </div>
+</div>
+{{ end }}

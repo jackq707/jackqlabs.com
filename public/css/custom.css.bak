@@ -1,0 +1,27 @@
+/* Atur konten utama home page agar center dengan max-width */
+.home-info {
+    max-width: 800px; /* Ubah sesuai preferensi, misalnya 800px untuk readable */
+    margin: 0 auto;   /* Ini yang bikin center horizontally */
+    text-align: center; /* Center teks di dalamnya jika perlu */
+}
+
+/* Untuk profile mode atau subtitle, pastikan center */
+.profile {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Jika ada post-content atau body umum, center juga */
+.post-content, body {
+    max-width: 1200px; /* Untuk wide layout, tapi tetap center */
+    margin: 0 auto;
+    padding: 1rem; /* Tambah padding agar nyaman */
+}
+
+/* Opsional: Center buttons atau elemen lain di home */
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}

@@ -1,0 +1,9 @@
+services:
+  nginx-static:
+    image: nginx:latest
+    container_name: nginx-static
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+    ports:
+      - "1314:80"
+    restart: unless-stopped

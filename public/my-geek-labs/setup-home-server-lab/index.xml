@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>My Home Server and Home Labs on JackQLabs - Portofolio &amp; Blog</title>
+    <link>https://jackqlabs.com/my-geek-labs/setup-home-server-lab/</link>
+    <description>Recent content in My Home Server and Home Labs on JackQLabs - Portofolio &amp; Blog</description>
+    <generator>Hugo -- 0.152.2</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 09 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jackqlabs.com/my-geek-labs/setup-home-server-lab/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>JackQLabs - Home Server Setup</title>
+      <link>https://jackqlabs.com/my-geek-labs/setup-home-server-lab/my-home-server-setup/</link>
+      <pubDate>Sun, 09 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://jackqlabs.com/my-geek-labs/setup-home-server-lab/my-home-server-setup/</guid>
+      <description>&lt;h3 id=&#34;jackqlabs-home-server-components-overview&#34;&gt;JackQLabs Home Server Components Overview&lt;/h3&gt;
+&lt;h3 id=&#34;the-hardware&#34;&gt;The Hardware&lt;/h3&gt;
+&lt;p&gt;For my home server, I rely on the Lenovo ThinkCentre M70q i7-13700T, equipped with 16GB RAM and a 2.5TB SSD. This compact powerhouse delivers enterprise-level performance and remarkable reliability, making it the perfect fit for both a dedicated home server and an everyday workstation. Its ability to handle demanding workloads smoothly, efficient use of space, and straightforward upgrade options make it a future-proof choice for any tech enthusiast.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

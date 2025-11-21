@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Anomaly Detection for Time Series Data in IT &amp; Telecommunications | JackQLabs - Portofolio &amp; Blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="Background
+In the telecommunications industry, time series data such as traffic volume,successful, unsuccessful request, failure or rejection rates, retransmissions, packet drops, discards, losses, congestion levels,result codes etc—often expressed as Key Performance Indicators (KPIs) or Quality Indicators (QIs)—play a critical role in evaluating the performance of network services. These metrics can exhibit anomalies that signal network performance degradation, potential downtime, or service quality issues.
+One of the major challenges in this sector lies in the constant growth of performance indicators as technology rapidly evolves. For example, an analyst working within an Intelligent Network and Service Delivery Platform might routinely monitor around 650 high-level KPIs, expanding to several thousand at the lowest service level. Managing such a massive volume of real-time, high-frequency data using traditional monitoring methods becomes an almost impossible task.">
+<meta name="author" content="">
+<link rel="canonical" href="https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.797533202f80e1fdab7c783ea4572532deb9aac636091d8ddc55954cede113f2.css" integrity="sha256-eXUzIC&#43;A4f2rfHg&#43;pFclMt65qsY2CR2N3FWVTO3hE/I=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://jackqlabs.com/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://jackqlabs.com/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://jackqlabs.com/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://jackqlabs.com/apple-touch-icon.png">
+<link rel="mask-icon" href="https://jackqlabs.com/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/">
+  <meta property="og:site_name" content="JackQLabs - Portofolio & Blog">
+  <meta property="og:title" content="Anomaly Detection for Time Series Data in IT & Telecommunications">
+  <meta property="og:description" content="Background In the telecommunications industry, time series data such as traffic volume,successful, unsuccessful request, failure or rejection rates, retransmissions, packet drops, discards, losses, congestion levels,result codes etc—often expressed as Key Performance Indicators (KPIs) or Quality Indicators (QIs)—play a critical role in evaluating the performance of network services. These metrics can exhibit anomalies that signal network performance degradation, potential downtime, or service quality issues.
+One of the major challenges in this sector lies in the constant growth of performance indicators as technology rapidly evolves. For example, an analyst working within an Intelligent Network and Service Delivery Platform might routinely monitor around 650 high-level KPIs, expanding to several thousand at the lowest service level. Managing such a massive volume of real-time, high-frequency data using traditional monitoring methods becomes an almost impossible task.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="my-geek-project">
+    <meta property="article:published_time" content="2025-11-16T00:00:00+00:00">
+    <meta property="article:modified_time" content="2025-11-16T00:00:00+00:00">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Anomaly Detection for Time Series Data in IT &amp; Telecommunications">
+<meta name="twitter:description" content="Background
+In the telecommunications industry, time series data such as traffic volume,successful, unsuccessful request, failure or rejection rates, retransmissions, packet drops, discards, losses, congestion levels,result codes etc—often expressed as Key Performance Indicators (KPIs) or Quality Indicators (QIs)—play a critical role in evaluating the performance of network services. These metrics can exhibit anomalies that signal network performance degradation, potential downtime, or service quality issues.
+One of the major challenges in this sector lies in the constant growth of performance indicators as technology rapidly evolves. For example, an analyst working within an Intelligent Network and Service Delivery Platform might routinely monitor around 650 high-level KPIs, expanding to several thousand at the lowest service level. Managing such a massive volume of real-time, high-frequency data using traditional monitoring methods becomes an almost impossible task.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "My Geek Project",
+      "item": "https://jackqlabs.com/my-geek-project/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Data Analytics, Machine Learning, and Data Science",
+      "item": "https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "Anomaly Detection for Time Series Data in IT \u0026 Telecommunications",
+      "item": "https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Anomaly Detection for Time Series Data in IT \u0026 Telecommunications",
+  "name": "Anomaly Detection for Time Series Data in IT \u0026 Telecommunications",
+  "description": "Background In the telecommunications industry, time series data such as traffic volume,successful, unsuccessful request, failure or rejection rates, retransmissions, packet drops, discards, losses, congestion levels,result codes etc—often expressed as Key Performance Indicators (KPIs) or Quality Indicators (QIs)—play a critical role in evaluating the performance of network services. These metrics can exhibit anomalies that signal network performance degradation, potential downtime, or service quality issues.\nOne of the major challenges in this sector lies in the constant growth of performance indicators as technology rapidly evolves. For example, an analyst working within an Intelligent Network and Service Delivery Platform might routinely monitor around 650 high-level KPIs, expanding to several thousand at the lowest service level. Managing such a massive volume of real-time, high-frequency data using traditional monitoring methods becomes an almost impossible task.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Background In the telecommunications industry, time series data such as traffic volume,successful, unsuccessful request, failure or rejection rates, retransmissions, packet drops, discards, losses, congestion levels,result codes etc—often expressed as Key Performance Indicators (KPIs) or Quality Indicators (QIs)—play a critical role in evaluating the performance of network services. These metrics can exhibit anomalies that signal network performance degradation, potential downtime, or service quality issues.\nOne of the major challenges in this sector lies in the constant growth of performance indicators as technology rapidly evolves. For example, an analyst working within an Intelligent Network and Service Delivery Platform might routinely monitor around 650 high-level KPIs, expanding to several thousand at the lowest service level. Managing such a massive volume of real-time, high-frequency data using traditional monitoring methods becomes an almost impossible task.\nThis challenge inspired the creation of this project: leveraging Machine Learning techniques to detect anomalies in time series data across IT and telecommunications networks.\nObjectives The goal of this project is to enhance network monitoring efficiency, minimize downtime, and enable scalable by using machine learning adaptive anomaly detection without relying on a single algorithmic approach.\nMethodology The project implements principles of Machine Learning with a focus on robust statistical techniques, particularly the Median Absolute Deviation (MAD) method for dynamic, short and long-term thresholds.\nKey characteristics of the MAD approach:\nIt serves as a robust alternative to the traditional Z-Score method and is highly effective for outlier-resistant time series processing. It performs efficiently at scale (O(n) per KPI) and is particularly accurate for univariate metrics like traffic or retransmissions, achieving over 90% accuracy even with skewed data (as convinced by multiple IEEE studies). Rather than fully relying on complex models such as autoencoders, the method leverages data-driven adaptation—such as rolling medians—achieving real-time responsiveness and scalability across hundreds of KPIs without the need for retraining. Scope and Workflow The current implementation focuses on daily time series data covering about 600 performance indicators. For datasets with higher temporal granularity (e.g., hourly trends), specialized techniques are required to handle cyclic behavioral patterns—covered separately in another project.\nThis project was developed in Python, utilizing several core libraries:\nPandas for data manipulation. SciPy for statistical computations including MAD calculations. Matplotlib for visualization. Tkinter or Streamlit for the user interface. The overall workflow consists of:\nData Preparation and Preprocessing – including cleaning and feature engineering. Model Selection and Training – focused on univariate, unsupervised learning methods. Anomaly Detection and Labeling. Detection Report Generation. Results and Evaluation The project has been running in production environments for several years with proven accuracy exceeding 96% and a very low false positive rate, which can be further fine-tuned. The system is easily scalable to support larger indicator sets and additional data sources. Bringing the Project into Production When deploying anomaly detection in a production environment, there are several approaches to consider, but the most recommended is integrating the solution directly with your performance indicator database, automated alert or notification systems, and ticketing platforms. Further development can include linking it to business intelligence applications, allowing for comprehensive and visualize network monitoring.\nAs part of this project, I’ve packaged the solution as a desktop application, which I use here to demonstrate how anomaly detection can be performed rapidly and efficiently for hundreds (600 plus) IT and Telecom network performance indicators. Here’s how the tool works:\nThe first step is preparing your dataset in an Excel or flat file containing daily values for each indicator, ideally covering at least the past 30 days. For this demo, I use 45 days of daily data to capture recent trends and two weeks from the previous month. The main graphical user interface of the tool looks like: Main GUI of Anomaly Detection Tools\nThe tool processes the dataset alongside several reference files as input. Once everything is ready, the user simply presses a button to run anomaly detection. When complete, the tool provides a list of performance indicators that registered anomalies on the latest day. To ensure confidentiality, I anonymize KPI names, as real production KPIs are usually quite lengthy. Using generic KPI names sometimes affects window layout proportions, as you can see below. List of Anomalous Performance Indicator\nFor each detected anomaly, the application presents comprehensive trend visualizations—including comparisons against global, local, and dynamic thresholds, and the same KPI’s value from the same weekday last week. Note that, absent external disruptions, telecom data trends are typically similar from one week to the next. Simply click the KPI name from the anomaly list to view its detailed chart. Here’s an example: KPI_Number_192 - Detected Anomaly on Success Rate KPI\nKPI_Number_512 - Detected Anomaly on Failure Rate KPI\nKPI_Number_200 - Detected Anomaly on a Downward trends KPI\nIn the final window, users can generate a PDF report that highlights all anomalous KPIs for the previous day. This report can be shared with the performance analysis team, helping them immediately focus on issues and formulate effective solutions. Generate Final Report\nIf the explanation above still doesn’t fully illustrate how the anomaly detection process works in the desktop app I built, take a look at the short demo video below for a clearer, step-by-step view.\nYour browser does not support the video tag. Demo video Anomaly Detection Tool (HD)\nReferences This project draws inspiration from several academic and industrial research works:\nCellular KPI Anomaly Detection with GAN and Time Series Decomposition (IEEE ICC 2022); MAD efficiency for telecom point/segment anomalies with over 90% accuracy. https://oar.a-star.edu.sg/storage/3/3r8k6kkodv/icc2022-cameraready.pdf\nClassification of Anomalies in Telecommunication Network KPI Time Series (arXiv); Focuses on adaptive thresholds like dynamic MAD windows for real-world accuracy. https://arxiv.org/abs/2308.16279\nArtificial Intelligence Advances in Anomaly Detection for Telecom Networks (Springer); Demonstrates MAD’s robustness across large-scale, noisy multivariate data. https://link.springer.com/article/10.1007/s10462-025-11108-x\nAdvances in Time-Series Anomaly Detection: Algorithms, Architectures, and Interpretability (HAL-Inria) https://inria.hal.science/hal-05218929v1/file/kdd_survey.pdf\nA Hybrid Model for BGP Anomaly Detection Using Median Absolute Deviation and Machine Learning (IEEE) https://ieeexplore.ieee.org/document/10930348\n",
+  "wordCount" : "973",
+  "inLanguage": "en",
+  "datePublished": "2025-11-16T00:00:00Z",
+  "dateModified": "2025-11-16T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JackQLabs - Portofolio \u0026 Blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://jackqlabs.com/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://jackqlabs.com/" accesskey="h" title="JackQLabs - Portofolio &amp; Blog (Alt + H)">JackQLabs - Portofolio &amp; Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://jackqlabs.com/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://jackqlabs.com/my-geek-project/" title="My Geek Project">
+                    <span>My Geek Project</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://jackqlabs.com/my-geek-labs/" title="My Geek Labs">
+                    <span>My Geek Labs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://jackqlabs.com/my-cafein-labs/" title="My Cafein Labs">
+                    <span>My Cafein Labs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://jackqlabs.com/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Anomaly Detection for Time Series Data in IT &amp; Telecommunications
+    </h1>
+    <div class="post-meta"><span title='2025-11-16 00:00:00 +0000 UTC'>November 16, 2025</span>
+
+</div>
+  </header> 
+  <div class="post-content"><h3 id="background">Background<a hidden class="anchor" aria-hidden="true" href="#background">#</a></h3>
+<p>In the telecommunications industry, time series data such as traffic volume,successful, unsuccessful request, failure or rejection rates, retransmissions, packet drops, discards, losses, congestion levels,result codes etc—often expressed as Key Performance Indicators (KPIs) or Quality Indicators (QIs)—play a critical role in evaluating the performance of network services. These metrics can exhibit anomalies that signal network performance degradation, potential downtime, or service quality issues.</p>
+<p>One of the major challenges in this sector lies in the constant growth of performance indicators as technology rapidly evolves. For example, an analyst working within an Intelligent Network and Service Delivery Platform might routinely monitor around 650 high-level KPIs, expanding to several thousand at the lowest service level. Managing such a massive volume of real-time, high-frequency data using traditional monitoring methods becomes an almost impossible task.</p>
+<p>This challenge inspired the creation of this project: leveraging Machine Learning techniques to detect anomalies in time series data across IT and telecommunications networks.</p>
+<h3 id="objectives">Objectives<a hidden class="anchor" aria-hidden="true" href="#objectives">#</a></h3>
+<p>The goal of this project is to enhance network monitoring efficiency, minimize downtime, and enable scalable by using machine learning adaptive anomaly detection without relying on a single algorithmic approach.</p>
+<h3 id="methodology">Methodology<a hidden class="anchor" aria-hidden="true" href="#methodology">#</a></h3>
+<p>The project implements principles of Machine Learning with a focus on robust statistical techniques, particularly the Median Absolute Deviation (MAD) method for dynamic, short and long-term thresholds.</p>
+<p>Key characteristics of the MAD approach:</p>
+<ul>
+<li>It serves as a robust alternative to the traditional Z-Score method and is highly effective for outlier-resistant time series processing.</li>
+<li>It performs efficiently at scale (O(n) per KPI) and is particularly accurate for univariate metrics like traffic or retransmissions, achieving over 90% accuracy even with skewed data (as convinced by multiple IEEE studies).</li>
+<li>Rather than fully relying on complex models such as autoencoders, the method leverages data-driven adaptation—such as rolling medians—achieving real-time responsiveness and scalability across hundreds of KPIs without the need for retraining.</li>
+</ul>
+<h3 id="scope-and-workflow">Scope and Workflow<a hidden class="anchor" aria-hidden="true" href="#scope-and-workflow">#</a></h3>
+<p>The current implementation focuses on daily time series data covering about 600 performance indicators. For datasets with higher temporal granularity (e.g., hourly trends), specialized techniques are required to handle cyclic behavioral patterns—covered separately in another project.</p>
+<p>This project was developed in Python, utilizing several core libraries:</p>
+<ul>
+<li>Pandas for data manipulation.</li>
+<li>SciPy for statistical computations including MAD calculations.</li>
+<li>Matplotlib for visualization.</li>
+<li>Tkinter or Streamlit for the user interface.</li>
+</ul>
+<p>The overall workflow consists of:</p>
+<ul>
+<li>Data Preparation and Preprocessing – including cleaning and feature engineering.</li>
+<li>Model Selection and Training – focused on univariate, unsupervised learning methods.</li>
+<li>Anomaly Detection and Labeling.</li>
+<li>Detection Report Generation.</li>
+</ul>
+<h3 id="results-and-evaluation">Results and Evaluation<a hidden class="anchor" aria-hidden="true" href="#results-and-evaluation">#</a></h3>
+<ul>
+<li>The project has been running in production environments for several years with proven accuracy exceeding 96% and a very low false positive rate, which can be further fine-tuned.</li>
+<li>The system is easily scalable to support larger indicator sets and additional data sources.</li>
+</ul>
+<h3 id="bringing-the-project-into-production">Bringing the Project into Production<a hidden class="anchor" aria-hidden="true" href="#bringing-the-project-into-production">#</a></h3>
+<p>When deploying anomaly detection in a production environment, there are several approaches to consider, but the most recommended is integrating the solution directly with your performance indicator database, automated alert or notification systems, and ticketing platforms. Further development can include linking it to business intelligence applications, allowing for comprehensive and visualize network monitoring.</p>
+<p>As part of this project, I’ve packaged the solution as a desktop application, which I use here to demonstrate how anomaly detection can be performed rapidly and efficiently for hundreds (600 plus) IT and Telecom network performance indicators. Here’s how the tool works:</p>
+<ol>
+<li>The first step is preparing your dataset in an Excel or flat file containing daily values for each indicator, ideally covering at least the past 30 days.
+<ul>
+<li>For this demo, I use 45 days of daily data to capture recent trends and two weeks from the previous month.</li>
+<li>The main graphical user interface of the tool looks like:</li>
+</ul>
+</li>
+</ol>
+<div style="text-align: center; margin-top: 20px;">
+  <img src="/images/demoGUI-01.png" alt="Main GUI" style="display: block; margin: 0 auto; width: 70%; max-width: 560px; height: auto; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+  <p><em>Main GUI of Anomaly Detection Tools</em></p>
+</div>
+<ol start="2">
+<li>The tool processes the dataset alongside several reference files as input. Once everything is ready, the user simply presses a button to run anomaly detection.
+<ul>
+<li>When complete, the tool provides a list of performance indicators that registered anomalies on the latest day.</li>
+<li>To ensure confidentiality, I anonymize KPI names, as real production KPIs are usually quite lengthy. Using generic KPI names sometimes affects window layout proportions, as you can see below.</li>
+</ul>
+</li>
+</ol>
+<div style="text-align: center; margin-top: 20px;">
+  <img src="/images/demoGUI-02.png" alt="Main GUI" style="display: block; margin: 0 auto; width: 70%; max-width: 560px; height: auto; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+  <p><em>List of Anomalous Performance Indicator</em></p>
+</div>
+<ol start="3">
+<li>For each detected anomaly, the application presents comprehensive trend visualizations—including comparisons against global, local, and dynamic thresholds, and the same KPI’s value from the same weekday last week.
+<ul>
+<li>Note that, absent external disruptions, telecom data trends are typically similar from one week to the next.</li>
+<li>Simply click the KPI name from the anomaly list to view its detailed chart. Here’s an example:</li>
+</ul>
+</li>
+</ol>
+<div style="text-align: center; margin-top: 20px;">
+  <img src="/images/chart_01.png" alt="Second Window" style="display: block; margin: 0 auto; width: 90%; max-width: 450px; height: auto; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+  <p><em>KPI_Number_192 - Detected Anomaly on Success Rate KPI</em></p>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+  <img src="/images/chart_02.png" alt="Second Window" style="display: block; margin: 0 auto; width: 90%; max-width: 450px; height: auto; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+  <p><em>KPI_Number_512 - Detected Anomaly on Failure Rate KPI</em></p>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+  <img src="/images/chart _03.png" alt="Second Window" style="display: block; margin: 0 auto; width: 90%; max-width: 450px; height: auto; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+  <p><em>KPI_Number_200 - Detected Anomaly on a Downward trends KPI</em></p>
+</div>
+<ol start="4">
+<li>In the final window, users can generate a PDF report that highlights all anomalous KPIs for the previous day. This report can be shared with the performance analysis team, helping them immediately focus on issues and formulate effective solutions.</li>
+</ol>
+<div style="text-align: center; margin-top: 20px;">
+  <img src="/images/savetopdf.png" alt="Reporting" style="display: block; margin: 0 auto; width: 100%; max-width: 500px; height: auto; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+  <p><em>Generate Final Report</em></p>
+</div>
+<p>If the explanation above still doesn’t fully illustrate how the anomaly detection process works in the desktop app I built, take a look at the short demo video below for a clearer, step-by-step view.</p>
+<div style="text-align: center; margin-top: 40px;">
+  <video controls style="display: block; margin: 0 auto; width: 100%; max-width: 800px; height: auto; border: 1px solid #ddd; border-radius: 8px;">
+    <source src="/videos/Andt-Demo.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <p><em>Demo video Anomaly Detection Tool (HD)</em></p>
+</div>
+<h3 id="references">References<a hidden class="anchor" aria-hidden="true" href="#references">#</a></h3>
+<p>This project draws inspiration from several academic and industrial research works:</p>
+<ol>
+<li>
+<p>Cellular KPI Anomaly Detection with GAN and Time Series Decomposition (IEEE ICC 2022); MAD efficiency for telecom point/segment anomalies with over 90% accuracy.
+<a href="https://oar.a-star.edu.sg/storage/3/3r8k6kkodv/icc2022-cameraready.pdf">https://oar.a-star.edu.sg/storage/3/3r8k6kkodv/icc2022-cameraready.pdf</a></p>
+</li>
+<li>
+<p>Classification of Anomalies in Telecommunication Network KPI Time Series (arXiv); Focuses on adaptive thresholds like dynamic MAD windows for real-world accuracy.
+<a href="https://arxiv.org/abs/2308.16279">https://arxiv.org/abs/2308.16279</a></p>
+</li>
+<li>
+<p>Artificial Intelligence Advances in Anomaly Detection for Telecom Networks (Springer); Demonstrates MAD’s robustness across large-scale, noisy multivariate data.
+<a href="https://link.springer.com/article/10.1007/s10462-025-11108-x">https://link.springer.com/article/10.1007/s10462-025-11108-x</a></p>
+</li>
+<li>
+<p>Advances in Time-Series Anomaly Detection: Algorithms, Architectures, and Interpretability (HAL-Inria)
+<a href="https://inria.hal.science/hal-05218929v1/file/kdd_survey.pdf">https://inria.hal.science/hal-05218929v1/file/kdd_survey.pdf</a></p>
+</li>
+<li>
+<p>A Hybrid Model for BGP Anomaly Detection Using Median Absolute Deviation and Machine Learning (IEEE)
+<a href="https://ieeexplore.ieee.org/document/10930348">https://ieeexplore.ieee.org/document/10930348</a></p>
+</li>
+</ol>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2025 <a href="https://jackqlabs.com/">JackQLabs - Portofolio &amp; Blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

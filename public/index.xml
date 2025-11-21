@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>JackQLabs - Portofolio &amp; Blog</title>
+    <link>https://jackqlabs.com/</link>
+    <description>Recent content on JackQLabs - Portofolio &amp; Blog</description>
+    <generator>Hugo -- 0.152.2</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 16 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jackqlabs.com/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Anomaly Detection for Time Series Data in IT &amp; Telecommunications</title>
+      <link>https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/</link>
+      <pubDate>Sun, 16 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://jackqlabs.com/my-geek-project/data-analytic-ml-data-science/anomaly-detection/</guid>
+      <description>&lt;h3 id=&#34;background&#34;&gt;Background&lt;/h3&gt;
+&lt;p&gt;In the telecommunications industry, time series data such as traffic volume,successful, unsuccessful request, failure or rejection rates, retransmissions, packet drops, discards, losses, congestion levels,result codes etc—often expressed as Key Performance Indicators (KPIs) or Quality Indicators (QIs)—play a critical role in evaluating the performance of network services. These metrics can exhibit anomalies that signal network performance degradation, potential downtime, or service quality issues.&lt;/p&gt;
+&lt;p&gt;One of the major challenges in this sector lies in the constant growth of performance indicators as technology rapidly evolves. For example, an analyst working within an Intelligent Network and Service Delivery Platform might routinely monitor around 650 high-level KPIs, expanding to several thousand at the lowest service level. Managing such a massive volume of real-time, high-frequency data using traditional monitoring methods becomes an almost impossible task.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>AI Agent for Automation Tasks</title>
+      <link>https://jackqlabs.com/my-geek-project/ai-agent-automation/</link>
+      <pubDate>Sun, 09 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://jackqlabs.com/my-geek-project/ai-agent-automation/</guid>
+      <description>&lt;h2 id=&#34;background&#34;&gt;Background&lt;/h2&gt;
+&lt;p&gt;AI agents are intelligent systems that perform tasks autonomously, leveraging generative AI for decision-making and action execution in various domains.&lt;/p&gt;
+&lt;h2 id=&#34;purpose-of-the-project&#34;&gt;Purpose of the Project&lt;/h2&gt;
+&lt;p&gt;To create an AI agent capable of automating routine tasks, such as data collection or content generation, using tools like LangChain or similar frameworks.&lt;/p&gt;
+&lt;h2 id=&#34;development-process&#34;&gt;Development Process&lt;/h2&gt;
+&lt;p&gt;Built using Python with LangChain for agent logic, OpenAI API for generative AI, and integration with external tools for task execution.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Home Internet Security Setup</title>
+      <link>https://jackqlabs.com/my-geek-labs/project-it/home-internet-security-setup/</link>
+      <pubDate>Sun, 09 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://jackqlabs.com/my-geek-labs/project-it/home-internet-security-setup/</guid>
+      <description>&lt;h2 id=&#34;background&#34;&gt;Background&lt;/h2&gt;
+&lt;p&gt;In modern home networks, security is paramount to protect against threats like malware, phishing, and unauthorized access. This project focuses on implementing robust security measures using open-source tools.&lt;/p&gt;
+&lt;h2 id=&#34;purpose-of-the-project&#34;&gt;Purpose of the Project&lt;/h2&gt;
+&lt;p&gt;To create a secure home internet environment that blocks ads, tracks threats, and manages traffic, ensuring privacy and performance for all devices.&lt;/p&gt;
+&lt;h2 id=&#34;development-process&#34;&gt;Development Process&lt;/h2&gt;
+&lt;p&gt;The setup involves deploying Docker containers on Debian Trixie, configuring AdGuardHome for DNS filtering, and NPM for reverse proxy. Integration with Cloudflare tunnel for public access and Netbird for VPN.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>JackQLabs - Home Server Setup</title>
+      <link>https://jackqlabs.com/my-geek-labs/setup-home-server-lab/my-home-server-setup/</link>
+      <pubDate>Sun, 09 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://jackqlabs.com/my-geek-labs/setup-home-server-lab/my-home-server-setup/</guid>
+      <description>&lt;h3 id=&#34;jackqlabs-home-server-components-overview&#34;&gt;JackQLabs Home Server Components Overview&lt;/h3&gt;
+&lt;h3 id=&#34;the-hardware&#34;&gt;The Hardware&lt;/h3&gt;
+&lt;p&gt;For my home server, I rely on the Lenovo ThinkCentre M70q i7-13700T, equipped with 16GB RAM and a 2.5TB SSD. This compact powerhouse delivers enterprise-level performance and remarkable reliability, making it the perfect fit for both a dedicated home server and an everyday workstation. Its ability to handle demanding workloads smoothly, efficient use of space, and straightforward upgrade options make it a future-proof choice for any tech enthusiast.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Pengetahuan Tentang Coffee</title>
+      <link>https://jackqlabs.com/blog/my-coffee-hobby/</link>
+      <pubDate>Thu, 06 Nov 2025 14:46:32 +0000</pubDate>
+      <guid>https://jackqlabs.com/blog/my-coffee-hobby/</guid>
+      <description>&lt;p&gt;Review brewing methods dan beans favorit.&lt;/p&gt;
+&lt;p&gt;Salah satu brewing method favorit saya adalah V60, yang memberikan rasa clean dan fruity pada kopi. Prosesnya sederhana: Grind beans medium, tuang air panas 92°C secara spiral, bloom 30 detik, lalu pour over hingga 2 menit—hasilnya ekstrak optimal tanpa bitterness.&lt;/p&gt;
+&lt;p&gt;Beans favorit dari Ethiopia Yirgacheffe punya notes blueberry dan citrus yang kuat. Roasted light, cocok untuk pour over, dan harganya terjangkau untuk hobi sehari-hari.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Proyek AI Pertama Saya</title>
+      <link>https://jackqlabs.com/portfolio/my-first-project/</link>
+      <pubDate>Thu, 06 Nov 2025 14:34:12 +0000</pubDate>
+      <guid>https://jackqlabs.com/portfolio/my-first-project/</guid>
+      <description>&lt;p&gt;Data analytic and Machine Learning-Anomaly detection&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Welcome to JackQLabs.com</title>
+      <link>https://jackqlabs.com/posts/intro-portofolio/</link>
+      <pubDate>Thu, 06 Nov 2025 09:46:27 +0000</pubDate>
+      <guid>https://jackqlabs.com/posts/intro-portofolio/</guid>
+      <description>Innovative solutions, insightful content, and community-driven technology - explore the future with JackQLabs.</description>
+    </item>
+  </channel>
+</rss>

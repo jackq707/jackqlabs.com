@@ -1,0 +1,34 @@
+.home-info {
+  text-align: center !important;
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  padding: 20px !important;
+  min-height: 80vh !important; /* Center vertical lebih baik */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.buttons {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important; /* Kecil agar fit satu baris */
+  margin-top: 20px !important;
+  width: 100% !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important; /* No-wrap baris */
+}
+
+.button {
+  padding: 10px 20px !important;
+  background-color: #f0f0f0 !important;
+  border-radius: 5px !important;
+  text-decoration: none !important;
+  color: #333 !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important; /* Shadow depth */
+  white-space: nowrap !important; /* Force teks no-wrap, no cut-off */
+  overflow: visible !important; /* Allow teks full tanpa hidden */
+  min-width: fit-content !important; /* Width auto sesuai teks */
+}

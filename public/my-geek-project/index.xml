@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>My Geek Project on JackQLabs - Portofolio &amp; Blog</title>
+    <link>https://jackqlabs.com/my-geek-project/</link>
+    <description>Recent content in My Geek Project on JackQLabs - Portofolio &amp; Blog</description>
+    <generator>Hugo -- 0.152.2</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 09 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jackqlabs.com/my-geek-project/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI Agent for Automation Tasks</title>
+      <link>https://jackqlabs.com/my-geek-project/ai-agent-automation/</link>
+      <pubDate>Sun, 09 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://jackqlabs.com/my-geek-project/ai-agent-automation/</guid>
+      <description>&lt;h2 id=&#34;background&#34;&gt;Background&lt;/h2&gt;
+&lt;p&gt;AI agents are intelligent systems that perform tasks autonomously, leveraging generative AI for decision-making and action execution in various domains.&lt;/p&gt;
+&lt;h2 id=&#34;purpose-of-the-project&#34;&gt;Purpose of the Project&lt;/h2&gt;
+&lt;p&gt;To create an AI agent capable of automating routine tasks, such as data collection or content generation, using tools like LangChain or similar frameworks.&lt;/p&gt;
+&lt;h2 id=&#34;development-process&#34;&gt;Development Process&lt;/h2&gt;
+&lt;p&gt;Built using Python with LangChain for agent logic, OpenAI API for generative AI, and integration with external tools for task execution.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
